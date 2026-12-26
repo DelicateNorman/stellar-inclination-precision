@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Recovering the inclination of a differentially rotating star},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}STELLAR SPECTROSCOPY \quad / \quad INCLINATION}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\huge\bfseries\color{ink}How precisely can one line reveal stellar inclination?\par}
+{\large\color{green}A stability problem with differential rotation and Gaussian broadening\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad The experiment}
+
+Consider an unresolved spherical star. Its inclination $i$ to the line of sight enters through
+\[
+ m=\sin^2 i\in[1/4,1/2],\qquad c=\sqrt{1-m}.
+\]
+The projected equatorial speed is known and set to one. Let $l$ denote latitude and $\varphi$ longitude about the spin axis. The direction cosine and line-of-sight speed are
+\[
+ \mu=c\sin l+\sqrt m\cos l\cos\varphi,\qquad
+ v=\Omega(\sin^2 l)\cos l\sin\varphi .
+\]
+Here $\Omega$ is angular velocity in equatorial units. Use a known line weight $1+\mu$ per unit projected area. The unbroadened line $P$ is the pushforward under $v$ of
+\[
+ {\bf1}_{\mu>0}\,\mu(1+\mu)\cos l\dd l\dd\varphi,\qquad
+ -\pi/2\le l\le\pi/2,\quad 0\le\varphi<2\pi.
+\]
+It is even with mass $5\pi/3$. Use a common Gaussian local profile of known standard deviation $\sigma=1/10$ and observe the whole broadened line
+\[
+ Y(v)=(G_\sigma*P)(v),\qquad
+ G_\sigma(v)=(2\pi\sigma^2)^{-1/2}\exp(-v^2/(2\sigma^2)).
+\]
+
+\subt{Allowed rotation laws}
+
+Use the inverse of the squared maximum speed at each latitude. More precisely put
+\[
+ u=\sin^2 l,\qquad s=1-(1-u)\Omega(u)^2,\qquad u=q(s).
+\]
+Allow all $q\in W^{2,\infty}[0,1]$ with
+\[
+ q(0)=0,\qquad q(1)=1,\qquad 2/5\le q''\le3/5\quad\text{a.e.}
+\]
+Then $0.7\le q'\le1.3$, and $\Omega(q(s))=\sqrt{(1-s)/(1-q(s))}$, continued at one. The average of $q'$ on $[s,1]$ increases with $s$. Thus rotation slows toward the poles. This is a class of latitude laws with controlled shear, without a finite polynomial ansatz.
+
+In this idealization the star has a time-independent surface and no spots. Limb darkening and the intrinsic line width are specified. Stellar shape changes, gravity darkening, latitude-dependent line strengths and other local line distortions are excluded.
+\page{2 \quad The question and partial result}
+
+Define the ambiguity at noise level $\delta$ by
+\[
+ \omega(\delta)=\sup\big\{|m_1-m_2|:
+      \|Y_1-Y_2\|_{L^\infty(\R)}\le\delta\big\},
+\]
+where each of the two stars may have its own allowed rotation law. The metric is absolute profile error in the normalization of Section 1. All logarithms are natural.
+
+\subt{Open question}
+
+Does there exist a constant $K\in(0,\infty)$ such that
+\[
+ \boxed{\qquad \omega(\delta)\sim K
+ \frac{\log\log(1/\delta)}{\log(1/\delta)}
+ \qquad(\delta\downarrow0)\ ? \qquad}
+\]
+Existence alone would suffice. A negative answer could separate two subsequences of the normalized ambiguity. The question uses squared sine rather than the angle itself.
+
+\subt{Partial theorem}
+
+For all sufficiently small positive $\delta$, there are fixed constants $0<K_1<K_2<\infty$ with
+\[
+ K_1\frac{\log\log(1/\delta)}{\log(1/\delta)}
+ \le \omega(\delta)\le
+ K_2\frac{\log\log(1/\delta)}{\log(1/\delta)} .
+\]
+In particular the exact broadened line determines $m$ under these assumptions.
+
+The proof uses two different features of the data.
+
+\begin{itemize}
+\item Near the fastest visible velocity a transformed profile has two leading coefficients which separate equatorial shear and inclination. Positive polynomial kernels concentrate at this endpoint. The low moments they use survive a known Gaussian convolution at a calculable cost.
+\item To show a true ambiguity one needs two physical stars. Arbitrarily prescribed distributions of projected velocities need not arise from allowed rotation laws. We construct a perturbation invisible to many moments and prove its realization by solving a nonlinear integral equation for $q$.
+\end{itemize}
+
+We use $O$ bounds with constants independent of the stars in the upper estimate. In the lower construction they can depend on a fixed interior reference and the chosen uniform curvature margin. The realization argument takes an amplitude constant sufficiently small. It does not optimize this constant.
+
+\subt{Why one spectral line?}
+
+The simplest linear limb weighting combines contributions with distinct behavior near the line edge. Throwing one away would lose the particular separation used here. The problem asks how much the information in the full edge can survive when the disk is unresolved and broadened. It keeps the projected equatorial speed fixed, even when changing the inclination.
+\page{3 \quad The forward operator in speed coordinates}
+
+Let $t=1-v^2$ on the positive half of the line. Set
+\[
+ \kappa=m/c^2,\qquad H(s)=\frac{(1-s)q(s)}{1-q(s)},\qquad
+ B(t)=\frac1\pi\int_0^t\frac{P(\sqrt{1-x})}{\sqrt{t-x}}\dd x .
+\]
+At $x>s$, fix $u=q(s)$ and the speed $\sqrt{1-x}$. Two latitude signs and two longitudes give the four direction cosines $\pm A_0\pm B_0$, where
+\[
+ A_0=c\sqrt{q(s)},\qquad
+ B_0=\sqrt{m(1-q(s))(x-s)/(1-s)}.
+\]
+The surface measure per branch in speed and $s$ is $q'(s)/(2\sqrt{q(s)}\sqrt{x-s})$. This follows from differentiating sine of latitude and using $|\partial_\varphi v|=\sqrt{x-s}$. The positive parts of the four cosines sum to $2\max(A_0,B_0)$ and their squared positive parts to $2(A_0^2+B_0^2)$. Therefore
+\[
+ P(\sqrt{1-x})=\int_0^x \frac{q'(s)}{\sqrt{x-s}}
+ \left[c\max\!\left(1,\sqrt{\frac{\kappa(x-s)}{H(s)}}\right)
+   +c^2\sqrt{q(s)}+\frac{m\sqrt{q(s)}}{H(s)}(x-s)\right]\dd s .
+\]
+
+\subt{Removing the moving square root}
+
+In the double integral defining $B$, the substitution $x=s+(t-s)z$ gives arcsine weight $\dd z/(\pi\sqrt{z(1-z)})$. Its mean is $1/2$ and its average of $(\sqrt{wz}-1)_+$ is
+\[
+ F(w)=\begin{cases}
+ \frac2\pi(\sqrt{w-1}-\arctan\sqrt{w-1}), &w>1,\\
+ 0,&0\le w\le1 .
+ \end{cases}
+\]
+This gives an exact decomposition
+\[
+ \begin{aligned}
+ B(t)&=g_m(q(t))+N_{0,m}(q)(t)+N_{1,m}(q)(t),\\
+ g_m(v)&=cv+\tfrac23 c^2 v^{3/2},\\
+ N_{0,m}(q)(t)&=c\int_0^t q'(s)F\left(\frac{\kappa(t-s)}{H(s)}\right)\dd s,\\
+ N_{1,m}(q)(t)&=\tfrac m2\int_0^t q'(s)\frac{\sqrt{q(s)}}{H(s)}(t-s)\dd s .
+ \end{aligned}
+\]
+Write $N_m=N_{0,m}+N_{1,m}$. In particular $B(0)=0$ and $B(1)=\int P\dd v/\pi=5/3$ for every model. Both endpoints matter when we solve the inverse equation.
+\page{4 \quad Two recoverable coefficients}
+
+Write $a=q'(0)$ and $W=m+c^2a$. The transformed profile satisfies
+\[
+ B(t)=A t+D t^{3/2}+O(t^2),\qquad
+ A=\sqrt{aW},\qquad D=\tfrac23\sqrt a\,W.
+\]
+Indeed $q(t)=at+O(t^2)$, $q'(t)=a+O(t)$ and $H(t)=at+O(t^2)$. The local terms follow directly. In $N_{1,m}$ the integrand factor $q'\sqrt q/H$ equals $\sqrt{a/s}+O(\sqrt s)$, which gives a contribution $\tfrac23 m\sqrt a\,t^{3/2}+O(t^{5/2})$.
+
+In $N_{0,m}$ one may replace $H(s)$ by $as$ and $q'(s)$ by $a$ at cost $O(t^2)$ since $F(w)$ and $wF'(w)$ are bounded by a constant times $\sqrt w$. The needed integral identity is
+\[
+ 1+\int_0^1 F(b(1-z)/z)\dd z=\sqrt{1+b}\qquad(b>0).
+\]
+For instance, differentiating in $b$ gives
+\[
+ \frac1{\pi b}\int_0^{b/(1+b)}
+ \sqrt{\frac{b-(1+b)z}{z}}\dd z=\frac1{2\sqrt{1+b}},
+\]
+with the value one at $b=0$ by continuity. Taking $b=\kappa/a$ proves the stated formula for $A$.
+
+\subt{Inclination without specifying the shear law}
+
+The inverse is explicit,
+\[
+ W=\left(\frac{3D}{2A}\right)^2,\qquad a=A^2/W,\qquad
+ m=\frac{W-a}{1-a}.
+\]
+This gives a Lipschitz estimate on the allowed parameter range since $0.7\le a\le0.8$ and $A,W$ stay away from zero. A rigid rotator would have $a=1$, which explains the need for a shear condition.
+
+\subt{Transformed moments}
+
+Let $M_j=\int v^j P(v)\dd v$. By Fubini, for $k=0,1,\ldots$,
+\[
+ \int_0^1 B(t)(1-t)^k\dd t
+ =\frac{\mathrm B(k+1,1/2)}{\pi}M_{2k+2}.
+\]
+Here $\mathrm B$ denotes the beta function. The inner integral against $(t-x)^{-1/2}$ contributes $(1-x)^{k+1/2}\mathrm B(k+1,1/2)$. Evenness supplies both velocity signs. Thus matching transformed polynomial moments up to degree $N-1$ matches every velocity moment through degree $2N+1$, including the common mass.
+\page{5 \quad What Gaussian broadening hides}
+
+Let $L=\log(1/\delta)$, and denote pairwise differences by $\Delta$.
+
+\subt{Low moment stability}
+
+Suppose $\|\Delta Y\|_\infty\le\delta$. For large $L$ one has
+\[
+ |\Delta M_j|\le\exp(-L/2),\qquad 0\le j\le L/(4\log L).
+\]
+Let $H_j(v)$ be the monic polynomial generated by
+\[
+ \exp(zv-\sigma^2z^2/2)=\sum_{j=0}^\infty H_j(v)z^j/j!.
+\]
+Then $\int H_j Y=M_j$ by Gaussian averaging. For $j\ge1$, Cauchy's estimate at radius $j/(|v|+\sqrt j)$ gives
+\[
+ |H_j(v)|\le [C_0(|v|+\sqrt j)]^j
+\]
+with fixed $C_0$. On $|v|\le R\sqrt L$ the integral against the profile difference is bounded by
+$2R\sqrt L\,\exp(-L)[C_0(R+1)\sqrt L]^j$, which is $o(\exp(-L/2))$ for fixed $R$. Beyond this interval use support in $[-1,1]$ before broadening to bound the difference by a constant times $\exp(-v^2/(8\sigma^2))$ for $|v|\ge2$. There $|H_j|\le(2C_0|v|)^j$ for large $R$, and
+\[
+ \sup_{v\ge0}(2C_0v)^j\exp(-v^2/(16\sigma^2))
+ \le(C_1\sqrt j)^j .
+\]
+Take $R$ sufficiently large in the remaining Gaussian tail. The case $j=0$ is automatic.
+
+\subt{Moment matching in the opposite direction}
+
+When all moments through $2N+1$ agree, Taylor's theorem with integral remainder applied to $\exp(-i\xi v)$ gives
+\[
+ |\widehat{\Delta P}(\xi)|\le\frac{10\pi}{3}\frac{|\xi|^{2N+2}}{(2N+2)!}.
+\]
+The phase on the real integration path has unit modulus. After Gaussian multiplication the absolute Fourier integral gives
+\[
+ \|\Delta Y\|_\infty
+ \le \frac{C_2}{2^{N+1}(N+1)!\,\sigma^{2N+3}}
+ =\exp(-N\log N+O(N))
+\]
+for the displayed upper bound, by the even Gaussian moments. Thus polynomial moment matching through a degree of order $L/\log L$ can conceal a real profile change at scale $\delta$.
+\page{6 \quad Concentrating on the fastest velocities}
+
+Put $t=\sin^2(\theta/2)$ with $0\le\theta\le\pi$. Use the polynomial
+\[
+ J_n(t)=\left(\frac{\sin(n\theta/2)}{n\sin(\theta/2)}\right)^8 ,
+ \qquad J_n(0)=1.
+\]
+It has degree $4(n-1)$ since the squared ratio is the normalized Fej\'er kernel. For $p=1,3/2,2$, let $I_{p,n}=\int_0^1 J_n(t)t^p\dd t$. Then
+\[
+ n^{2p+2} I_{p,n}\ \longrightarrow\
+ b_p=\int_0^\infty x^p\left(\frac{\sin\sqrt x}{\sqrt x}\right)^8\dd x
+ \quad\text{with }0<b_p<\infty .
+\]
+Indeed substitute $x=n^2t$. The kernel is bounded by $\min(1,x^{-4})$ and converges pointwise.
+
+Let $n=\lfloor L/(100\log L)\rfloor$. For $k=n,2n$ we have
+\[
+ \left|\int_0^1 J_k(t)\Delta B(t)\dd t\right|\le \exp(-L/3)
+\]
+for large $L$. To check this, the coefficient sum in absolute value in the variable $1-t$ is at most exponential in $k$. The normalized Fej\'er kernel has nonnegative cosine coefficients summing to one. Replacing $\cos(j\theta)$ by the Chebyshev polynomial of $2(1-t)-1$ costs at most $7^j$ in coefficient sum by its recurrence. Taking the fourth power gives the bound. Now apply Sections 4 and 5, since $2\deg J_{2n}+2\le L/(4\log L)$.
+
+\subt{Two widths separate the two edge coefficients}
+
+Using the expansion in Section 4, each of these tests gives
+\[
+ I_{1,k}\Delta A+I_{3/2,k}\Delta D=O(n^{-6}).
+\]
+Multiply by $n^4$ and use unknowns $\Delta A,\Delta D/n$. The two rows converge to
+\[
+ (b_1,b_{3/2})\qquad\text{and}\qquad
+ (2^{-4} b_1,2^{-5} b_{3/2}).
+\]
+Their determinant is nonzero. Hence $\Delta A=O(n^{-2})$, $\Delta D=O(n^{-1})$. The inverse formulas give $\Delta m=O(n^{-1})$, proving the upper estimate of Section 2.
+
+The sign and degree of $J_n$ were used here to isolate the edge. Multiplying it by a suitable oscillatory factor instead allows all low moments to vanish. This will produce the lower estimate.
+\page{7 \quad A perturbation invisible to low moments}
+
+Use the reference
+\[
+ m_0=1/3,\qquad q_0(t)=3t/4+t^2/4,\qquad a_0=3/4.
+\]
+Write $A_0,D_0,B_*$ for the two edge coefficients and transformed profile of the reference, with $A_0,D_0$ now referring only to Section 4. Choose $\beta>0$ small and set
+\[
+ m=m_0+\beta/N,\qquad A(a,m)=A_0,\qquad \Delta D=D(a,m)-D_0 .
+\]
+The equation has a unique nearby $a$ since $A^2=c^2a^2+ma$ increases in $a$. Thus $a-a_0=O(\beta/N)$ and $\Delta D=O(\beta/N)$.
+
+Define a target profile in the transformed coordinate by
+\[
+ B_{\rm tar}=B_*+\Delta D\,R_N,\qquad
+ R_N(t)=t^{3/2}(1-t)^{5/2}J_N(t)\cos((5N+1)\theta).
+\]
+This preserves both endpoints and has the desired edge coefficients. For $0\le k<N$,
+\[
+ \int_0^1 (1-t)^k R_N(t)\dd t=0 .
+\]
+Indeed the factor $t^{3/2}(1-t)^{5/2}\dd t$ gives $t^2(1-t)^3\dd\theta$. The resulting polynomial of degree $k+5+4(N-1)\le 5N$ in $t$ is orthogonal on $[0,\pi]$ to the indicated high cosine.
+
+\subt{Curvature after removing the singular power}
+
+Uniformly in $N\ge2$,
+\[
+ |R_N(t)|\le t^{3/2},\qquad
+ \left|R_N''(t)-\frac3{4\sqrt t}\right|\le C_3 N\qquad(0<t<1). \tag{1}
+\]
+On $t\le N^{-2}$, the product $J_N\cos((5N+1)\theta)$ is a polynomial of degree $O(N)$, bounded by one on $[0,1]$. Markov's inequality gives first and second derivative bounds $O(N^2)$ and $O(N^4)$. Multiplying by $(1-t)^{5/2}$ preserves those orders there. Its product with the polynomial equals one at zero. Differentiating $t^{3/2}$ times this product gives the estimate.
+
+On $t\ge N^{-2}$ write
+\[
+ R_N=N^{-8}t^{-5/2}(1-t)^{5/2}\sin^8(N\theta/2)\cos((5N+1)\theta).
+\]
+The final two factors together have angular derivatives of orders $j=0,1,2$ bounded by $O(N^j)$. Since $\theta'=[t(1-t)]^{-1/2}$, the second derivative is bounded by a constant times $N^{-8}(t^{-9/2}+N t^{-4}+N^2 t^{-7/2})$. The powers of $1-t$ remaining are nonnegative. This proves (1).
+\page{8 \quad Realization by a physical rotation law}
+
+We prove $B_{\rm tar}$ arises from an allowed $q$. There are two issues. The nonlinear angular integral must leave enough freedom to match the whole function. Also the nonintegral power at the line edge must cancel precisely to retain bounded curvature of the recovered law.
+
+Set $M=1/20$, $\eta=N^{-1/2}$. In $C^1[0,1]$ use the compact convex set
+\[
+ \mathcal K_N=\left\{q\in W^{2,\infty}:
+ \begin{array}{l}
+ q(0)=0,\ q(1)=1,\ q'(0)=a,\\
+ |q''-1/2|\le M\ \text{a.e.},\quad |q(t)-q_0(t)|\le\eta t
+ \end{array}\right\}.
+\]
+It contains $q_0(t)+(a-a_0)t(1-t)$ for large $N$. Compactness follows by the uniform derivative and Lipschitz bounds and closedness, equivalently testing the second derivative bounds in distributions. As $N\to\infty$, all inputs in this set converge to $q_0$ in $C^1$, uniformly over the set by compactness.
+
+Use the map
+\[
+ Q=\mathcal T(q)=g_m^{-1}\big(B_{\rm tar}-N_m(q)\big).
+\]
+The inverse is taken on nonnegative arguments. We first show that it is defined and preserves the narrow bound on $|q-q_0|$.
+
+\subt{Variation of the two integral terms}
+
+Along any segment of inputs between $q_0$ and $\mathcal K_N$, differentiating $N_m(q)$ in direction $h$ gives the integral of $h(s)$ from zero to $t$ against the sum of the two kernels
+\[
+ \begin{aligned}
+ K_0(t,s)&=\frac c\pi\frac{1-t}{1-s}
+ \frac{\sqrt{(\kappa(t-s)/H(s)-1)_+}}{t-s},\\
+ K_1(t,s)&=\frac m2\frac{(1-t)(1-q(s))}{(1-s)^2\sqrt{q(s)}} .
+ \end{aligned}
+\]
+Indeed in a term of the form $\int q' f(s,q(s))\dd s$, integrating the $h'$ term by parts leaves only $-\int h\,\partial_s f\dd s$ with the partial derivative at fixed value of $q$. The upper boundary term vanishes and $h(s)=O(s)$ beats the lower singularity. Use $F'(w)=\sqrt{(w-1)_+}/(\pi w)$ for $w>0$. One may work first at $t<1$ with a positive lower cutoff. All differentiated integrands near zero are $O(s^{-1/2})$ after the direction factors. Continuity extends the estimates to $t=1$.
+
+These kernels have one sign. Their weighted integrals are small enough for this reference inclination.
+\page{9 \quad Stability away from the edge}
+
+From $q''\le0.6$ we get $q(s)\ge s(0.7+0.3s)$ by comparison with the chord after subtracting $0.3s^2$. Hence $H(s)/s\ge(0.7+0.3s)/(1+0.3s)\ge0.7$. Use these bounds, $1-q(s)\le1.3(1-s)$ and $m\le0.36$ for large $N$. The kernels satisfy
+\[
+ \frac1{ct}\int_0^t s(K_0+K_1)\dd s
+ \le \frac{\sqrt{\kappa/0.7}}2+\frac{1.3m}{3c\sqrt{0.7}} <0.7.
+\]
+For the first term drop the subtraction inside the positive part and integrate $\sqrt{s/(t-s)}$. For the second use $(1-t)/(1-s)\le1$. At fixed $q_0$ the change in $g_m(q_0)+N_m(q_0)$ from changing $m$ is $O(t\beta/N)$ by the bounds on $F$ and $wF'(w)$ in Section 4. Also $|\Delta D\,R_N|=O(t\beta/N)$. Hence
+\[
+ \big|B_{\rm tar}-N_m(q)-g_m(q_0)\big|
+ \le 0.7c\eta t+O(t\beta/N)\le c\eta t.
+\]
+Since $g_m(q_0)\ge 0.7ct$ and $g_m'\ge c$, the map is defined and $|Q-q_0|\le\eta t$. Both endpoints are preserved because $N_m(q)(1)=5/3-g_m(1)$.
+
+\subt{Differentiating the angular integral}
+
+Let
+\[
+ Z(s)=s+H(s)/\kappa,\qquad S=Z^{-1}\ \text{on }[0,1].
+\]
+The function $H$ is strictly increasing. To see this, put $p=(1-q)/(1-s)$, the average derivative to the right. Then $p\ge1$ by convexity and $p-q'\le0.3(1-s)$, so
+$H'=(q'-qp)/((1-s)p^2)>0$ for $s<1$. Also $S(u)\le r_1u$ with some fixed $r_1<1$ by the lower bound on $H$. The inverse is therefore used only away from the pole $s=1$.
+
+Direct differentiation gives
+\[
+ \frac{N_{0,m}'(t)}c=\frac1\pi\int_0^{S(t)}
+ q'(s)\sqrt{\frac{\kappa}{H(s)}}\frac{\sqrt{t-Z(s)}}{t-s}\dd s .
+\]
+A second derivative replaces the last fraction by
+\[
+ \frac1{2(t-s)\sqrt{t-Z(s)}}-\frac{\sqrt{t-Z(s)}}{(t-s)^2}.
+\]
+There is no upper endpoint term. On $t\ge t_0>0$ these derivatives are continuous under $C^1$ convergence of $q$ and convergence of $m$, uniformly in $t$. Indeed put $Z(s)=tz$ so $t-s\ge(1-r_1)t_0$. The resulting integrands are bounded by a constant times $1/\sqrt{z(1-z)}$. Truncation at both ends justifies differentiation and convergence, or one can integrate the second formula back by Fubini.
+\page{10 \quad The second derivative near zero}
+
+The other integral term satisfies
+\[
+ N_{1,m}''(t)=\tfrac m2\, q'(t)\frac{1-q(t)}{(1-t)\sqrt{q(t)}}
+ =\frac{m\sqrt a}{2\sqrt t}+O(\sqrt t)
+\]
+near zero, with continuity under $C^1$ convergence away from zero by the average derivative formula. For $N_{0,m}''$ we need a bound on how input curvature errors propagate, since neither compactness in $C^1$ nor differentiation of the edge expansion alone gives this.
+
+Set $R(u)=S(u)/u$, $J(u)=q'(S(u))S'(u)$. Changing variables in the first derivative on the preceding page gives
+\[
+ \frac{N_{0,m}'(t)}c=\frac1\pi\int_0^1\sqrt{\frac{1-z}z}\,
+ J(tz)\,G_z(R(tz))\dd z,\quad
+ G_z(R)=(1-R)^{-1/2}(1-zR)^{-1}.
+\]
+Both $R$ and $J$ are uniformly Lipschitz since $S$ has bounded second derivative and $R=\int_0^1 S'(uv)\dd v$. One more differentiation is legitimate almost everywhere. In particular $N_{0,m}''$ is uniformly bounded.
+
+\subt{A small gain in the curvature estimate}
+
+Compare each expression with its reference at $(m_0,q_0)$, denoting that reference by a star. All $o(1)$ terms below tend to zero as $u\downarrow0$ and $N\to\infty$, uniformly over the input set, in essential supremum where appropriate. Write $r=\kappa_0/(\kappa_0+a_0)=2/5$. We have
+\[
+ S',R\to r,\qquad J\to a_0r,\qquad
+ H''(s)=q''(s)+2a(a-1)+O(s)
+\]
+near zero. These follow by differentiating the formula for $H$. Since $S''=-S'^3 H''(S)/\kappa$, the constant reference curvature gives
+\[
+ \begin{aligned}
+ |S''-S_*''|&\le(r^3/\kappa_0)M+o(1)=0.128M+o(1),\\
+ |R'-R_*'|&\le0.064M+o(1),\\
+ |J'-J_*'|&\le(r^2+a_0\cdot0.128)M+o(1)=0.256M+o(1).
+ \end{aligned}
+\]
+The second inequality integrates $v S''(uv)$ and the third differentiates $J$. Since $G_z(r)\le0.6^{-3/2}$, $G_z'(r)\le1.5\cdot0.6^{-5/2}$, and $\int_0^1 z\sqrt{(1-z)/z}\dd z=\pi/8$, it follows that
+\[
+ \frac{|N_{0,m}''(q)-N_{0,m_0}''(q_0)|}{c}
+ \le\frac{0.256\cdot0.6^{-3/2}+0.3\cdot0.064\cdot1.5\cdot0.6^{-5/2}}8 M+o(1)
+ <0.09M+o(1).
+\]
+\page{11 \quad Closing the curvature estimate}
+
+At the edge the local and integral terms have singular second derivatives that must agree to leading order. Define $U=B_{\rm tar}-N_m(q)=g_m(Q)$. The bounded $N_{0,m}''$ implies that $N_{0,m}'(t)=A-ca+O(t)$ by the leading coefficient calculation in Section 4. The factor multiplying $t^{3/2}$ in $N_{1,m}$ is $\tfrac23 m\sqrt a$. For $B_{\rm tar}$ the coefficients are $A,D$ by design, and after subtracting $D t^{3/2}$ its second derivative is bounded by Section 7, Section 10 and the explicit reference. Thus
+\[
+ \begin{aligned}
+ U(t)&=ca t+\tfrac23 c^2a^{3/2}t^{3/2}+O(t^2),\\
+ U'(t)&=ca+c^2a^{3/2}\sqrt t+O(t).
+ \end{aligned}
+\]
+All bounds are uniform for $0<\beta\le1$ and large $N$. Inverting the local term gives $Q(t)=at+O(t^2)$ and $Q'(t)=a+O(t)$. In particular $Q'(0)=a$.
+
+At positive $t$ use
+\[
+ g_m'(Q)Q''=B_{\rm tar}''-N_{0,m}''(q)-N_{1,m}''(q)
+                  -\frac{c^2(Q')^2}{2\sqrt Q}.
+\]
+Near zero the two final subtractions total
+\[
+ \frac{m\sqrt a+c^2a^{3/2}}{2\sqrt t}+O(\sqrt t)
+   = \frac{3D}{4\sqrt t}+O(\sqrt t).
+\]
+The singular term cancels exactly. Consequently $Q\in W^{2,\infty}$ up to zero, since $Q'$ extends continuously and its derivative is bounded away from the endpoint with a uniform bound as the endpoint is approached.
+
+\subt{Uniform control over all input histories}
+
+Compare this equation with the reference equation for $q_0$. Near zero, Section 10 bounds the normalized difference from $N_{0,m}''$ by $0.09M+o(1)$. The difference in the target second derivative after subtracting $3\Delta D/(4\sqrt t)$ is $O(\beta)$ by (1). Also $g_m'(Q)-g_{m_0}'(q_0)=o(1)$. Hence
+\[
+ |Q''-1/2|\le0.09M+C_4\beta+o(1)
+\]
+in the joint limit $N\to\infty$, $t\downarrow0$.
+
+On a fixed interval $t\ge t_0>0$, $Q,Q'$ converge uniformly to $q_0,q_0'$ by Sections 9 and 10 and (1), since $\Delta D R_N'\to0$ uniformly. For the last assertion, (1) gives uniformly bounded second derivatives of $\Delta D R_N$ there and its values tend uniformly to zero. Thus $|Q''-1/2|\le C_4\beta+o(1)$ there, enlarging $C_4$ if needed only for the divided bound from (1), independent of $t_0$ since $g_m'\ge c$.
+\page{12 \quad Existence and the lower estimate}
+
+Take $\beta>0$ sufficiently small and fixed so that $C_4\beta<M/3$. The preceding bounds give $|Q''-1/2|\le M$ almost everywhere for all sufficiently large $N$. One can see the uniformity by considering any putative sequence of violating points and extracting a subsequence whose limit is zero or strictly positive. The two estimates exclude both.
+
+We have now shown $\mathcal T(\mathcal K_N)\subseteq\mathcal K_N$. It is continuous in $C^1$. Indeed $\sup_{t>0}|h(t)|/t\le\|h'\|_\infty$ for input differences. Thus input convergence implies uniform convergence of the expressions defining the output by the variation bounds in Sections 8 and 9. The outputs lie in a compact set in $C^1$, so uniform convergence implies convergence there as well. Schauder's fixed point theorem gives $Q=q\in\mathcal K_N$. This proves realization of $B_{\rm tar}$ by a star in the stated class.
+
+\subt{Two physical spectra}
+
+The constructed star and the reference have identical velocity moments through $2N+1$ by Sections 4 and 7. The difference of their broadened lines in uniform norm is bounded by $\exp(-N\log N+O(N))$. Given sufficiently large $L=\log(1/\delta)$ choose
+\[
+ N=\left\lceil\frac{2L}{\log L}\right\rceil .
+\]
+Then $\|\Delta Y\|_\infty\le\delta$ while $|\Delta m|=\beta/N$. This proves the lower estimate and completes the partial theorem.
+
+\subt{Where the proof loses constants}
+
+The upper test used two kernels to separate the unknown leading and next coefficients. It was chosen for localization and does not optimize estimation of one coefficient in the presence of the other. The lower perturbation eliminates low moments exactly, but its amplitude is restricted by a conservative self-map argument and its endpoint shape was chosen for convenience. The curvature budget on $q$ is not the same as a direct budget on the transformed line, even very close to the equator. The nonlocal term $N_{0,m}$ in particular couples different scales near this endpoint.
+
+A sharpened moment count alone would therefore leave a second issue. One would have to compare the best localized perturbations of the visible spectrum with those that a physical rotation law can realize, at the level of the leading constant.
+\page{13 \quad An example and checks}
+
+\includegraphics[width=\linewidth]{edge.png}
+
+{\small\color{ink}Left, a perturbation before multiplication by $\Delta D$. Right, a numerical inversion for $N=4$ and $\beta=0.005$. Both panels show only the interval nearest the high-speed edge. The small curvature variation illustrates why a restricted latitude fit could miss such a perturbation.}
+
+\subt{Finite checks}
+
+The supplied \texttt{certify.py} checks the two numerical margins in Sections 9 and 10 using rational lower bounds for square roots. It also checks the first $N$ vanishing integrals of Section 7 at six sample orders by an independent Laurent expansion. With $z=\exp(i\theta)$, the polynomial factor after the change of variables uses $4t=2-z-z^{-1}$ and $4(1-t)=2+z+z^{-1}$. Up to a positive normalizing factor, $J_N$ gives the coefficients of $(1+z+\cdots+z^{N-1})^8$ centered at exponent zero. The component at frequency $5N+1$ vanishes for $k<N$ and survives at $k=N$.
+
+The numerical script \texttt{independent.py} iterates the profile equation with cubic splines and quadrature, then computes velocity moments by a separate integration over the apparent disk. For $N=4$ the shift in $m$ is 0.00125. On a 1500-interval mesh the recovered curvature is approximately between 0.4955 and 0.5032. The maximum discrepancy in even moments through degree eight is below $10^{-11}$ in this run. These diagnostics do not certify a finite example or a range of $\beta$ for the theorem. The existence proof uses sufficiently small $\beta$ and sufficiently large $N$ and makes no assumption that numerical iteration converges.
+
+\subt{Related work}
+
+\small
+A. Reiners, J. H. M. M. Schmitt and M. K\"urster, \href{https://arxiv.org/abs/astro-ph/0107332v1}{Detection of differential rotation in $\psi$ Cap with profile analysis}. Inclination and differential rotation in a spectral fit.
+
+Y. Takeda, \href{https://arxiv.org/abs/1911.01615v1}{On the detection of stellar differential rotation based on the Fourier transform of spectral line profiles}, Eqs.~(4)--(9). Rotational broadening geometry and limitations from local line variations.
+
+J. Zorec et al., \href{https://arxiv.org/abs/1012.1707v1}{Differential rotation in rapidly rotating early-type stars. I.} Additional information from multiple lines and interferometry.
+
+Y. Ma, Y. Wu and P. Yang, \href{https://arxiv.org/abs/2404.08913v2}{On the best approximation by finite Gaussian mixtures}, Sec.~3. Moment matching for Gaussian convolution in a different approximation problem.
+
+\end{document}

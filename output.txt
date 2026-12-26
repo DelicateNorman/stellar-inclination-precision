@@ -1,0 +1,14 @@
+certified examples and cancelled transformed moments 6 61
+rejected sqrt07 .84 square roots
+rejected sqrt06 .78 square roots
+rejected tube .65 tube
+rejected gain .08 curvature
+rejected freq 35 uncancelled low moment
+rejected freq 37 first surviving coefficient
+rejected freq -36 frequency
+3 750 delta m, curvature range, raw moment discrepancy through 2N, next 0.00166667 0.495547 0.503204 1.99241e-12 1.79518e-12
+3 1500 delta m, curvature range, raw moment discrepancy through 2N, next 0.00166667 0.49577 0.503207 4.39648e-14 1.87858e-12
+4 750 delta m, curvature range, raw moment discrepancy through 2N, next 0.00125 0.495328 0.503078 3.53184e-12 -8.6875e-14
+4 1500 delta m, curvature range, raw moment discrepancy through 2N, next 0.00125 0.495598 0.503069 7.28306e-14 2.94487e-14
+7 750 delta m, curvature range, raw moment discrepancy through 2N, next 0.000714286 0.495232 0.503253 3.3471e-12 -1.82354e-13
+7 1500 delta m, curvature range, raw moment discrepancy through 2N, next 0.000714286 0.495718 0.502875 1.47882e-13 -1.95954e-14
